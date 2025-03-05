@@ -38,7 +38,7 @@ import frc.robot.subsystems.Roller;
 import frc.robot.subsystems.Pivot;
 
 
-//import frc.robot.subsystems.Blinkin;
+import frc.robot.subsystems.Blinkin;
 
 
 public class RobotContainer {
@@ -68,31 +68,20 @@ public static final Elevator2 elevator2 = new Elevator2();
 
 public static final Roller roller = new Roller();
 public static final Pivot pivot = new Pivot();
-public static boolean isIntaking = false;
-// public static final Blinkin blinkin = new Blinkin();
 
 /* Path follower */
 private final SendableChooser<Command> autoChooser;
 
 public RobotContainer() {
-
-        // Register Named Commands
-
-    NamedCommands.registerCommand("MoveToStage4", MoveToStage4());
-    NamedCommands.registerCommand("MoveToStage0", MoveToStage0());
-    NamedCommands.registerCommand("Score", Score(.5, .25));
-    NamedCommands.registerCommand("IntakeCommand", Intake(1));
-    NamedCommands.registerCommand("OuttakeCommand", Outtake(2));
-    NamedCommands.registerCommand("Outtake", Outtake(1));
-    NamedCommands.registerCommand("StopMotor", stopMotor());
-
-
-    NamedCommands.registerCommand("Intake", Intake(0.25));
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Mode", autoChooser);
 
-
-
+        // Register Named Commands
+    NamedCommands.registerCommand("MoveToStage4", MoveToStage4());
+    NamedCommands.registerCommand("MoveToStage0", MoveToStage0());
+    NamedCommands.registerCommand("Score", Score(.5, .25));
+    NamedCommands.registerCommand("IntakeCommand", Intake(0.25));
+    NamedCommands.registerCommand("OuttakeCommand", Outtake(0.25));
 
 
     configureBindings();
@@ -108,7 +97,7 @@ public static Command Score(double timeout, double timeout2) {
             return new SequentialCommandGroup(
                             new InstantCommand(() -> drivetrain.driveTowardsAprilTagBotPose()),
                             new WaitCommand(timeout),
-                            new InstantCommand(() -> roller.rollerOuttake()),
+                           new InstantCommand(() -> roller.rollerOuttake()),
                             new WaitCommand(timeout2));
                             
 }
@@ -118,36 +107,6 @@ public static Command MoveToStage0() {
                     new InstantCommand(() -> elevator.setStage1()),
                     new InstantCommand(() -> pivot.rotationMiddle()));
 }
-public static Command Intake(double timeout) {
-    return new SequentialCommandGroup(
-                    new RunCommand(() -> roller.rollerMotor.set(0.4)),
-                    new WaitCommand(timeout));
-                }
-public static Command stopMotor(){
-    return new SequentialCommandGroup(
-            new RunCommand(() -> roller.rollerMotor.set(0)));}
-public static Command Outtake(double timeout) {
-    return new SequentialCommandGroup(
-            // new InstantCommand(() -> pivot.rotationTop()),
-            new WaitCommand(timeout),
-
-            new RunCommand(() -> roller.rollerMotor.set(1)),
-            new WaitCommand(timeout));
-}
-
-private static void setIsIntaking(boolean value){
-    isIntaking = value;
-}
-
-public static Command parellelPivot(double timeout){
-    return new ParallelCommandGroup(
-        new InstantCommand(() -> roller.rollerMotor.set(1)),
-        new InstantCommand(() -> pivot.rotationMiddle())
-
-
-            );
-}
-
 
 // public static Command Intake(double timeout) {
 //     return new SequentialCommandGroup(
@@ -158,15 +117,18 @@ public static Command parellelPivot(double timeout){
 
                     
 // }
-//   private Command Intake(double timeout) {
-//     return Commands.sequence(
-//             Commands.runOnce(() -> roller.rollerMotor.set(ElevatorConstants.FORWARD_ROLLER_SPEED)),
-//             Commands.waitSeconds(timeout),
-//             Commands.runOnce(() -> roller.rollerMotor.set(0)));
-//   }
-// private Command Outtake(double timeout) {
-//     return Commands.sequence(
-//             Commands.runOnce(() -> roller.rollerMotor.set(1)));}
+  private Command Intake(double timeout) {
+    return Commands.sequence(
+            Commands.runOnce(() -> roller.rollerMotor.set(ElevatorConstants.FORWARD_ROLLER_SPEED)));
+            // Commands.waitSeconds(timeout),
+            // Commands.runOnce(() -> roller.rollerMotor.set(0)));
+  }
+private Command Outtake(double timeout) {
+    return Commands.sequence(
+            Commands.runOnce(() -> roller.rollerMotor.set(ElevatorConstants.BACKWARD_ROLLER_SPEED)));
+            // Commands.waitSeconds(timeout),
+            // Commands.runOnce(() -> roller.rollerMotor.set(0)));
+}
   
 // public static Command Outtake(double timeout) {
 //     System.out.println("outtake:");
@@ -179,11 +141,11 @@ public static Command parellelPivot(double timeout){
                     
                     
 // }
-// public static Command stopRoller(){
-//     return new SequentialCommandGroup(
-//         new InstantCommand(() -> stopRollerMotor())
-//     );
-// }
+public static Command stopRoller(){
+    return new SequentialCommandGroup(
+        new InstantCommand(() -> stopRollerMotor())
+    );
+}
 
 
 
@@ -236,24 +198,29 @@ private void configureBindings() {
 
     // Run SysId routines when holding back/start and X/Y.
     // Note that each routine should be run exactly once in a single log.
-    joystick.y().whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
-    joystick.a().whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
-    joystick.b().whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
-    joystick.x().whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+    joystick.back().and(joystick.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
+    joystick.back().and(joystick.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
+    joystick.start().and(joystick.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
+    joystick.start().and(joystick.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
 
     // reset the field-centric heading on left bumper press
     joystick.leftBumper().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
 
     drivetrain.registerTelemetry(logger::telemeterize);
 
-    // Drive towards AprilTag when x button is pressed.
-    joystick.x().whileTrue(new RunCommand(drivetrain::driveTowardsAprilTagBotPoseLimelight2, drivetrain));//set limelight to right of robot
-    joystick.b().whileTrue(new RunCommand(drivetrain::driveTowardsAprilTagBotPose, drivetrain));
+    // Drive towards AprilTag when Y button is pressed.
+    joystick.y().whileTrue(new RunCommand(drivetrain::driveTowardsAprilTagBotPose, drivetrain));
+    joystick.b().whileTrue(new RunCommand(drivetrain::driveTowardsAprilTagBotPoseLimelight2, drivetrain));
 
-    joystick2.a().onTrue(new InstantCommand(elevator::setStage1, elevator)); //A button -> Stage 1 (Button numbers may vary)
-    joystick2.x().onTrue(new InstantCommand(elevator::setStage2, elevator)); //X button -> Stage 2 (Button numbers may vary)
-    joystick2.y().onTrue(new InstantCommand(elevator::setStage3, elevator)); //Y button -> Stage 3 (Button numbers may vary)
-    joystick2.b().onTrue(new InstantCommand(elevator::setStage4, elevator)); //B button -> Stage 4 (Button numbers may vary)
+    joystick2.y().whileTrue(elevator.sysIdQuasistatic(Direction.kForward)); //A button -> Stage 1 (Button numbers may vary)
+    joystick2.a().whileTrue(elevator.sysIdQuasistatic(Direction.kReverse)); //X button -> Stage 2 (Button numbers may vary)
+    joystick2.b().whileTrue(elevator.sysIdDynamic(Direction.kForward)); //Y button -> Stage 3 (Button numbers may vary)
+    joystick2.x().whileTrue(elevator.sysIdDynamic(Direction.kReverse));   
+
+    // joystick2.a().onTrue(new InstantCommand(elevator::setStage1, elevator)); //A button -> Stage 1 (Button numbers may vary)
+    // joystick2.x().onTrue(new InstantCommand(elevator::setStage2, elevator)); //X button -> Stage 2 (Button numbers may vary)
+    // joystick2.y().onTrue(new InstantCommand(elevator::setStage3, elevator)); //Y button -> Stage 3 (Button numbers may vary)
+    // joystick2.b().onTrue(new InstantCommand(elevator::setStage4, elevator)); //B button -> Stage 4 (Button numbers may vary)
     joystick2.rightStick().onTrue(new InstantCommand(elevator:: setStage5, elevator));
 
     //joystick2.rightBumper().onTrue(new RunCommand(elevator::setGround, elevator)); //? button -> Stage 0 (Button numbers may vary)

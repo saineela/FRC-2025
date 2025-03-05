@@ -22,34 +22,20 @@ public final class ElevatorConstants {
 
     public static final double GROUND_HEIGHT_INCHES = 0.0; 
     public static final double STAGE_1_HEIGHT_INCHES = 0.5;
-    public static final double STAGE_2_HEIGHT_INCHES = 9;//18 in
-    public static final double STAGE_3_HEIGHT_INCHES = 24.0;//48
+    public static final double STAGE_2_HEIGHT_INCHES = 12;//18 in
+    public static final double STAGE_3_HEIGHT_INCHES = 28.0;//48
     public static final double STAGE_4_HEIGHT_INCHES = 48.0;//72
-    public static final double STAGE_5_HEIGHT_INCHES = 56.0;//72
+    public static final double STAGE_5_HEIGHT_INCHES = 60.0;//72
 
-    // public static final double kP = 0.6;        // 0.25
-    // public static final double kI = 0.0;         // TUNE!
-    // public static final double kD = 0.0;         // TUNE!
-    // public static final double kA = 0.2;         // TUNE!
-    // public static final double kV = 0.7;         // TUNE!
-    // public static final double kG = 0.4;         // TUNE! 
-
-    // public static final double kP = 1;        // 0.25
-    // public static final double kI = 0.0;         // TUNE!
-    // public static final double kD = 0.0;         // TUNE!
-    // public static final double kA = 0.1;         // TUNE!
-    // public static final double kV = 0.6;         // TUNE!
-    // public static final double kG = 0.4;         // TUNE! 
-
-    // public static final double kS = 0.1;         // TUNE! 
-    public static final double kP = 0.5;        // 0.25
+    public static final double kP = 0.45;        // 0.25
     public static final double kI = 0.0;         // TUNE!
     public static final double kD = 0.0;         // TUNE!
     public static final double kA = 0.1;         // TUNE!
-    public static final double kV = 0.6;         // TUNE!
+    public static final double kV = 0.7;         // TUNE!
     public static final double kG = 0.4;         // TUNE! 
 
     public static final double kS = 0.1;         // TUNE! 
+
 
     public static final double pivot_kP = 0.1;         // TUNE!
     public static final double pivot_kI = 0.0;         // TUNE!
@@ -82,10 +68,10 @@ Repeat: Iterate through these steps as needed.
     public static final int PIVOT_MOTOR_ID = 40;
     public static final int SENSOR_ID = 45;
 
-    public static final double FORWARD_ROLLER_SPEED = .21;
-    public static final double BACKWARD_ROLLER_SPEED = .6;
+    public static final double FORWARD_ROLLER_SPEED = .15;
+    public static final double BACKWARD_ROLLER_SPEED = .2;
 
-    public static final double FORWARD_ROLLER_SPEED_ALGAE = .3;
+    public static final double FORWARD_ROLLER_SPEED_ALGAE = .15;
     public static final double BACKWARD_ROLLER_SPEED_ALGAE = 1;
 
     public static final double DEGREES_TOP_CORAL = 72.6;

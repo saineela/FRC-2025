@@ -11,7 +11,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "S5 - IJ"
+                  "pathName": "S3-GH"
                 }
               }
             ]
@@ -24,15 +24,9 @@
           }
         },
         {
-          "type": "named",
+          "type": "wait",
           "data": {
-            "name": "StopMotor"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "IJ-MID"
+            "waitTime": 1.0
           }
         }
       ]

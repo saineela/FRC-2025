@@ -32,6 +32,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.LimelightHelpers; // Import LimelightHelpers
 import frc.robot.generated.TunerConstants; //Import TunerConstants
 import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain; //Import TunerSwerveDrivetrain Class
+import frc.robot.subsystems.Blinkin;
 
 import frc.robot.configuration.Apriltag; // Import Apriltag Configuration file
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard; //Import SmartDashboard class
@@ -61,7 +62,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     private final SwerveRequest.SysIdSwerveTranslation m_translationCharacterization = new SwerveRequest.SysIdSwerveTranslation();
     private final SwerveRequest.SysIdSwerveSteerGains m_steerCharacterization = new SwerveRequest.SysIdSwerveSteerGains();
     private final SwerveRequest.SysIdSwerveRotation m_rotationCharacterization = new SwerveRequest.SysIdSwerveRotation();
-    //public final Blinkin blinkin = new Blinkin();
+    public static final Blinkin blinkin = new Blinkin();
 
 
     /* SysId routine for characterizing translation. This is used to find PID gains for the drive motors. */
@@ -440,32 +441,22 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
         // Add a stopping condition based on distance
         double targetArea = LimelightHelpers.getTA("limelight");
-        // if (targetArea > 7.5) { // Adjust this threshold as needed
-        //     xSpeed = 0.0; // Stop when close enough
-        //     rot = 0.0;
-
-        //      // After alignment, get the Apriltag ID
-        //     int apriltagId = getApriltagID();
-        //     System.out.println("Apriltag ID: " + apriltagId);
-
-        //     //Fetch the constarints and update the smartdahsboard;
-        //     Apriltag.updateSmartDashboard(apriltagId);
-        //     //blinkin.setColor("yellow");
-
-        // }
-        if (ySpeed <= TunerConstants.limelightMaxY){
+        if (targetArea > 7.5) { // Adjust this threshold as needed
             xSpeed = 0.0; // Stop when close enough
-            ySpeed = 0;
             rot = 0.0;
+
+             // After alignment, get the Apriltag ID
+            int apriltagId = getApriltagID();
+            System.out.println("Apriltag ID: " + apriltagId);
+
+            //Fetch the constarints and update the smartdahsboard;
+            Apriltag.updateSmartDashboard(apriltagId);
+            blinkin.setColor("yellow");
+
         }
-        SmartDashboard.putNumber("Limelight X", xSpeed);
-        SmartDashboard.putNumber("Limelight Y", ySpeed);
-        SmartDashboard.putNumber("Limelight rot", rot);
-
-
 
         // Apply the speeds to the drivetrain
-        setControl(drive.withVelocityX(0).withVelocityY(0).withRotationalRate(0)); //Drive forward with negative Y (forward)
+        setControl(drive.withVelocityX(ySpeed).withVelocityY(xSpeed).withRotationalRate(rot)); //Drive forward with negative Y (forward)
     }
     public void driveTowardsAprilTagBotPoseLimelight2() {
         // Get the rotational and forward speed from the limelight

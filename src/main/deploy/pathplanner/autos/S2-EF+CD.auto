@@ -11,7 +11,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "S5 - IJ"
+                  "pathName": "S2-EF"
                 }
               },
               {
@@ -26,7 +26,7 @@
         {
           "type": "named",
           "data": {
-            "name": "OuttakeCommand"
+            "name": "Score"
           }
         },
         {
@@ -36,7 +36,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "IJ - Coral2"
+                  "pathName": "EF-Coral"
                 }
               },
               {
@@ -51,7 +51,7 @@
         {
           "type": "named",
           "data": {
-            "name": "IntakeCommand"
+            "name": "Intake"
           }
         },
         {
@@ -61,7 +61,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Coral2-KL2"
+                  "pathName": "Coral-CD"
                 }
               },
               {
@@ -76,7 +76,7 @@
         {
           "type": "named",
           "data": {
-            "name": "OuttakeCommand"
+            "name": "Score"
           }
         },
         {
@@ -86,7 +86,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "KL2-Coral2"
+                  "pathName": "CD-Coral"
                 }
               },
               {
@@ -99,9 +99,28 @@
           }
         },
         {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Coral-CD2"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToStage4"
+                }
+              }
+            ]
+          }
+        },
+        {
           "type": "named",
           "data": {
-            "name": "IntakeCommand"
+            "name": "Score"
           }
         }
       ]

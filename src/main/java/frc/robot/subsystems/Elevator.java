@@ -1,8 +1,12 @@
 package frc.robot.subsystems;
+import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volts;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.configs.CANrangeConfiguration;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
@@ -14,12 +18,17 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
-
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj.sysid.SysIdRoutineLog.State;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.constants.ElevatorConstants;
 import frc.robot.generated.TunerConstants;
+import frc.robot.subsystems.Blinkin;
 
 
 
@@ -60,12 +69,26 @@ public class Elevator extends SubsystemBase { // Extend SubsystemBase
     private final MotionMagicVoltage motionMagicRequest = new MotionMagicVoltage(0).withSlot(0);
 
     public final Roller roller = new Roller();
-    //public final Blinkin blinkin = new Blinkin();
+    public static final Blinkin blinkin = new Blinkin();
 
 
     //CAN Bus watchdog
     private double lastGoodPosition = 0.0;
     private Timer watchdogTimer = new Timer();
+
+    private final SysIdRoutine routine = new SysIdRoutine(
+        new SysIdRoutine.Config(
+            null,
+            null,
+            Seconds.of(4.0),
+            (State state) -> SignalLogger.writeString("State", state.toString())
+        ),
+        new SysIdRoutine.Mechanism(
+            volts -> setElevatorRawVoltage(volts), 
+            null, 
+            this
+        )
+    );
 
     public Elevator() { // Removed arguments
 
@@ -179,7 +202,7 @@ public class Elevator extends SubsystemBase { // Extend SubsystemBase
 
 
         if(stageList.contains(getCurrentStage())){
-            //blinkin.elevatorOnStage = true;
+            blinkin.elevatorOnStage = true;
         }
         // Update last good position and reset the watchdog
         lastGoodPosition = currentPositionInches;
@@ -189,6 +212,10 @@ public class Elevator extends SubsystemBase { // Extend SubsystemBase
 
         // Log data to SmartDashboard for debugging
         SmartDashboard.putNumber("Elevator Position (inches)", currentPositionInches);
+        // Raw Elevator Position
+        SmartDashboard.putNumber("Elevator Rotor Position", elevatorMotorMaster.getPosition().getValueAsDouble());
+        SmartDashboard.putNumber("Elevator Rotor Velocity", elevatorMotorMaster.getVelocity().getValueAsDouble());
+        SmartDashboard.putNumber("Elevator Supply Voltage", elevatorMotorMaster.getSupplyVoltage().getValueAsDouble());
         SmartDashboard.putNumber("Elevator Current Stage", getCurrentStage());
         SmartDashboard.putBoolean("Encoder Valid", isEncoderValid);
         SmartDashboard.putNumber("Master Motor Current (Amps)", elevatorMotorMaster.getStatorCurrent().getValueAsDouble());
@@ -310,5 +337,18 @@ public class Elevator extends SubsystemBase { // Extend SubsystemBase
         // Reset encoder position
         elevatorMotorMaster.setPosition(0); // VERY IMPORTANT!  Zero at startup (or after homing)
         elevatorMotorFollower.setPosition(0);
+    }
+
+    public void setElevatorRawVoltage(Voltage volts) {
+        elevatorMotorMaster.setVoltage(volts.in(Volts));
+        elevatorMotorFollower.setVoltage(volts.in(Volts));
+    }
+
+    public Command sysIdQuasistatic(Direction direction) {
+        return routine.quasistatic(direction);
+    }
+
+    public Command sysIdDynamic(Direction direction) {
+        return routine.dynamic(direction);
     }
 }

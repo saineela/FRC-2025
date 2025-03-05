@@ -11,7 +11,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "S3-GH"
+                  "pathName": "S5 - IJ"
                 }
               },
               {
@@ -26,13 +26,7 @@
         {
           "type": "named",
           "data": {
-            "name": "OuttakeCommand"
-          }
-        },
-        {
-          "type": "wait",
-          "data": {
-            "waitTime": 5.0
+            "name": "Score"
           }
         }
       ]

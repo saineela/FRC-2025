@@ -7,25 +7,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "S2-EF"
+            "pathName": "S3-GH"
           }
         },
         {
           "type": "named",
           "data": {
             "name": "OuttakeCommand"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "StopMotor"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "EF-MID"
           }
         }
       ]

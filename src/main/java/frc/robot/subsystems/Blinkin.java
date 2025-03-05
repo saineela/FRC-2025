@@ -1,4 +1,4 @@
-/*
+
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -23,19 +23,24 @@ public class Blinkin extends SubsystemBase{
   // setcolorIntake = green
 // setcolorouttake = red
 //setcolorAprilTagAligned = yellow
-//setColorReadyToScoreblue
+//setColorReadyToScore = blue
     public void setColor(String color){
         if(color == "green"){
             led.set(0.77);
+            SmartDashboard.putString("Led Color", color);
         }else if (color == "red"){
             led.set(0.61);
-
+            SmartDashboard.putString("Led Color", color);
         }else if (color == "yellow"){
             if(elevatorOnStage){
                 led.set(0.87);
+                SmartDashboard.putString("Led Color", "blue");
             }else{
                 led.set(0.69);
+                SmartDashboard.putString("Led Color", color);
             }
+        } else{
+            SmartDashboard.putString("Led Color", "no color");
         }
         
         watchdogTimer.reset();
@@ -60,5 +65,3 @@ public class Blinkin extends SubsystemBase{
 
 
 }
-
-*/

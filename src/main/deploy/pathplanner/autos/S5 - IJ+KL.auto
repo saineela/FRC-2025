@@ -11,7 +11,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "S2-EF"
+                  "pathName": "S5 - IJ"
                 }
               },
               {
@@ -26,7 +26,7 @@
         {
           "type": "named",
           "data": {
-            "name": "OuttakeCommand"
+            "name": "Score"
           }
         },
         {
@@ -36,7 +36,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "EF-Coral"
+                  "pathName": "IJ - Coral2"
                 }
               },
               {
@@ -51,7 +51,7 @@
         {
           "type": "named",
           "data": {
-            "name": "IntakeCommand"
+            "name": "Intake"
           }
         },
         {
@@ -61,7 +61,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Coral-CD"
+                  "pathName": "Coral2-KL2"
                 }
               },
               {
@@ -76,7 +76,7 @@
         {
           "type": "named",
           "data": {
-            "name": "OuttakeCommand"
+            "name": "Score"
           }
         },
         {
@@ -86,7 +86,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "CD-Coral"
+                  "pathName": "KL2-Coral2"
                 }
               },
               {
@@ -101,7 +101,32 @@
         {
           "type": "named",
           "data": {
-            "name": "IntakeCommand"
+            "name": "Intake"
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Coral2-KL"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToStage4"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "Score"
           }
         }
       ]

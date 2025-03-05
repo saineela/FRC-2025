@@ -23,7 +23,7 @@ import frc.robot.generated.TunerConstants;
 public class Pivot extends SubsystemBase { // Extend SubsystemBase
 
     public final TalonFX pivotMotor; // Master motor
-    // public final DutyCycleEncoder pivotEncoder; // Master motor
+    public final DutyCycleEncoder pivotEncoder; // Master motor
     private double desiredRotations;
     private final MotionMagicVoltage motionMagicRequest = new MotionMagicVoltage(0);
 
@@ -38,7 +38,7 @@ public class Pivot extends SubsystemBase { // Extend SubsystemBase
 
 
     public Pivot(){
-        // pivotEncoder = new DutyCycleEncoder(3, 20.0, ElevatorConstants.PIVOT_ENCODER_ZERO_VALUE);
+        pivotEncoder = new DutyCycleEncoder(3, 20.0, ElevatorConstants.PIVOT_ENCODER_ZERO_VALUE);
         pivotMotor = new TalonFX(ElevatorConstants.PIVOT_MOTOR_ID, TunerConstants.kCANBus.getName()); //Pull motor IDs from elevator constants
         TalonFXConfiguration pivotMotorConfig = new TalonFXConfiguration();
 
@@ -107,7 +107,7 @@ public class Pivot extends SubsystemBase { // Extend SubsystemBase
     }
     public void rotationAlgaeOuttake(){ //Dpad-Up
         SmartDashboard.putString("Pivot Stage", "Rotating to Algae Outtake");
-        pivotMotor.setControl(motionMagicRequest.withPosition(4)); //17.885498046875
+        pivotMotor.setControl(motionMagicRequest.withPosition(2)); //17.885498046875
         //SmartDashboard.putString("actualval","17.885498046875");
 
         //pivotMotor.setControl(motionMagicRequest.withPosition(ElevatorConstants.DEGREES_ALGAE_SCORING/360 * 50)); //17.885498046875

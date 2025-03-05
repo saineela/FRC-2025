@@ -5,13 +5,25 @@
     "data": {
       "commands": [
         {
+          "type": "wait",
+          "data": {
+            "waitTime": 5.0
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
               {
                 "type": "path",
                 "data": {
-                  "pathName": "S3-GH"
+                  "pathName": "S6-GH"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToStage4"
                 }
               }
             ]
@@ -20,13 +32,7 @@
         {
           "type": "named",
           "data": {
-            "name": "OuttakeCommand"
-          }
-        },
-        {
-          "type": "wait",
-          "data": {
-            "waitTime": 2.0
+            "name": "Score"
           }
         }
       ]

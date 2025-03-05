@@ -10,7 +10,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
-import frc.robot.constants.ElevatorConstants;
 import frc.robot.subsystems.Elevator;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.cameraserver.CameraServer;
@@ -26,7 +25,7 @@ public class Robot extends TimedRobot {
   private final Joystick operatorJoystick = new Joystick(1); //Joystick 1 for the elevator
 
   public Robot() {
-    // CameraServer.startAutomaticCapture();
+    CameraServer.startAutomaticCapture();
   }
 
   
@@ -76,18 +75,7 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousPeriodic() {
-    if(m_robotContainer.isIntaking){
-      if ((m_robotContainer.roller.CANrange.getDistance().getValueAsDouble() <= 0.04) && (m_robotContainer.roller.CANrange.getDistance().getValueAsDouble() >= 0.028) && (m_robotContainer.roller.CANrange.getDistance().getValueAsDouble() != 0)) {
-        m_robotContainer.roller.rollerMotor.set(0);
-        m_robotContainer.isIntaking = false;
-      //blinkin.setColor("green");
-      }else{
-        m_robotContainer.roller.rollerMotor.set(ElevatorConstants.FORWARD_ROLLER_SPEED);
-      }
-  }
-
-  }
+  public void autonomousPeriodic() {}
 
   @Override
   public void autonomousExit() {}

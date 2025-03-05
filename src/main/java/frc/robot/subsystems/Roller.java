@@ -14,6 +14,7 @@ import com.ctre.phoenix6.hardware.ParentDevice;
 
 import frc.robot.constants.ElevatorConstants;
 import frc.robot.generated.TunerConstants;
+import frc.robot.subsystems.Blinkin;
 
 
 public class Roller extends SubsystemBase { // Extend SubsystemBase
@@ -26,10 +27,9 @@ public class Roller extends SubsystemBase { // Extend SubsystemBase
     private boolean isAlgae = false;
     // private boolean isRunningig = false;
     // private Timer watchdogTimer = new Timer();
-    public final CANrange CANrange; // Master motor
-    private Pivot pivot = new Pivot();
+    private final CANrange CANrange; // Master motor
 
-    //public final Blinkin blinkin = new Blinkin();
+    public static final Blinkin blinkin = new Blinkin();
 
 
 
@@ -123,7 +123,7 @@ public class Roller extends SubsystemBase { // Extend SubsystemBase
 
 
     private void updateMotor() {
-        double motorSpeed = -0.0;
+        double motorSpeed = 0.0;
         String rollerStatus = "Stopped";
         if(!isAlgae){
             if (isRunningForward) {
@@ -132,7 +132,9 @@ public class Roller extends SubsystemBase { // Extend SubsystemBase
             } else if (isRunningBackward) {
                 motorSpeed = ElevatorConstants.BACKWARD_ROLLER_SPEED;
                 rollerStatus = "Outtake";
-                // pivot.rotationAlgaeOuttake();
+            }else if (isMovingBackward){
+                motorSpeed = -1/4;
+
             }
 
         }else{
@@ -142,6 +144,9 @@ public class Roller extends SubsystemBase { // Extend SubsystemBase
             } else if (isRunningBackward) {
                 motorSpeed = ElevatorConstants.BACKWARD_ROLLER_SPEED_ALGAE;
                 rollerStatus = "Outtake Algae";
+            }else if (isMovingBackward){
+                motorSpeed = -1/4;
+
             }
         }
         rollerMotor.set(motorSpeed);
@@ -154,7 +159,7 @@ public class Roller extends SubsystemBase { // Extend SubsystemBase
         rollerMotor.set(0);
     }
     public void Debug(String value){
-        SmartDashboard.putString("Roller vsalue", value);
+        SmartDashboard.putString("Roller value", value);
     }
 
     @Override
@@ -170,9 +175,9 @@ public class Roller extends SubsystemBase { // Extend SubsystemBase
 
         if ((distance.getValueAsDouble() <= 0.04) && (distance.getValueAsDouble() >= 0.028) && (distance.getValueAsDouble() != 0) && (!isRunningBackward) && (!isAlgae)) {
             stopRoller(); // sensor has detected object
-            //blinkin.setColor("green");
+            blinkin.setColor("green");
         }else if ((distance.getValueAsDouble() <= 0.05) && (distance.getValueAsDouble() != 0) && (isRunningBackward) && (!isAlgae)){
-            //blinkin.setColor("red");
+            blinkin.setColor("red");
         }
 
         updateMotor(); // make sure motor state always matches
