@@ -18,6 +18,18 @@
           }
         },
         {
+          "type": "named",
+          "data": {
+            "name": "OuttakeCommand"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "StopMotor"
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
@@ -28,6 +40,18 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "IntakeCommand"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "StopMotor"
           }
         },
         {
@@ -44,6 +68,18 @@
           }
         },
         {
+          "type": "named",
+          "data": {
+            "name": "OuttakeCommand"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "StopMotor"
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
@@ -57,6 +93,18 @@
           }
         },
         {
+          "type": "named",
+          "data": {
+            "name": "IntakeCommand"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "StopMotor"
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
@@ -67,6 +115,18 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "OuttakeCommand"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "StopMotor"
           }
         },
         {

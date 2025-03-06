@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 8.083,
+        "x": 7.3,
         "y": 6.15
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.5035,
-        "y": 5.789250000000002
+        "x": 6.331085526315788,
+        "y": 5.949342105263157
       },
       "isLocked": false,
       "linkedName": "S2"
@@ -20,8 +20,8 @@
         "y": 5.06825
       },
       "prevControl": {
-        "x": 5.80125,
-        "y": 5.5265
+        "x": 5.349671052631578,
+        "y": 5.5259868421052625
       },
       "nextControl": null,
       "isLocked": false,

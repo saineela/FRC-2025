@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 8.073,
+        "x": 7.3,
         "y": 1.8994999999999993
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.8415,
-        "y": 2.06525
+        "x": 6.2348684210526315,
+        "y": 1.7735197368421052
       },
       "isLocked": false,
       "linkedName": "S5"
     },
     {
       "anchor": {
-        "x": 4.82625,
-        "y": 3.068
+        "x": 4.797000000000001,
+        "y": 2.61125
       },
       "prevControl": {
-        "x": 5.68425,
-        "y": 2.453749999999999
+        "x": 5.263075657894737,
+        "y": 2.0429276315789466
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 120.34750998152747
+    "rotation": 90.0
   },
   "reversed": false,
   "folder": null,
